@@ -1,0 +1,20 @@
+# Env files
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+
+# Node
+node_modules/
+.next/
+
+# Supabase CLI local files
+supabase/.temp/
+supabase/.branches/
