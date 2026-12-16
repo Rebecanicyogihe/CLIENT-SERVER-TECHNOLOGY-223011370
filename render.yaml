@@ -19,7 +19,7 @@
       - key: CORS_ALLOWED_ORIGINS
         sync: false
       - key: CORS_ALLOWED_ORIGIN_REGEXES
-        sync: false
+        value: "^https://.*\\.vercel\\.app$"
       - key: CSRF_TRUSTED_ORIGINS
         sync: false
       - key: FRONTEND_URL

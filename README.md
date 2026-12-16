@@ -113,7 +113,11 @@ This repo includes a `render.yaml` blueprint and `backend/build.sh`.
 
 - Confirm login works (Supabase auth) and API calls succeed from the Vercel domain.
 - If CORS fails, double-check `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` on Render match the exact Vercel URL (including `https://`).
-- For preview deployments on Vercel, add a regex in `CORS_ALLOWED_ORIGIN_REGEXES` (example: `^https://.*\\.vercel\\.app$`) and include trusted origins as needed.
+- For preview deployments on Vercel, `render.yaml` sets `CORS_ALLOWED_ORIGIN_REGEXES=^https://.*\\.vercel\\.app$`.
+- If login succeeds but the dashboard shows `Supabase access token is invalid or expired`, the Render backend is not validating against the same Supabase project as Vercel. Confirm these pairs match exactly:
+  - Vercel `NEXT_PUBLIC_SUPABASE_URL` = Render `SUPABASE_URL`
+  - Vercel `NEXT_PUBLIC_SUPABASE_ANON_KEY` = Render `SUPABASE_ANON_KEY`
+  - Then redeploy/restart the Render service so new env values take effect.
 
 ## Test accounts
 
