@@ -51,10 +51,14 @@ export default function ModernAttendanceWorkspace({ token, email }: { token: str
         fetch(`${API_BASE}/attendance/`, { headers }),
         fetch(`${API_BASE}/timesheets/`, { headers }),
       ]);
-      if (responses.some((response) => response.status === 401 || response.status === 403)) {
-        throw new Error("Your account is not authorized for this workspace.");
+      const failed = responses.find((response) => !response.ok);
+      if (failed) {
+        const detail = await failed.json().catch(() => ({ detail: `Request failed with status ${failed.status}.` }));
+        const message = typeof detail?.detail === "string" && detail.detail
+          ? detail.detail
+          : `The Django API returned ${failed.status}.`;
+        throw new Error(message);
       }
-      if (responses.some((response) => !response.ok)) throw new Error("The Django API could not complete the request.");
       const [employeesPayload, punchesPayload, timesheetsPayload] = await Promise.all(responses.map((response) => response.json()));
       const employeeList = readList(employeesPayload) as Employee[];
       const punchList = readList(punchesPayload) as Punch[];
