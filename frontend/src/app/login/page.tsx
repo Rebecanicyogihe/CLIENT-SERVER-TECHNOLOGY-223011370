@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import BrandLogo from "../../components/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -82,8 +83,15 @@ export default function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-brand">
+        <div className="auth-brand-bg" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80"
+            alt=""
+          />
+          <div className="auth-brand-overlay" />
+        </div>
         <div className="auth-brand-logo">
-          <span>SA</span>
+          <BrandLogo tone="light" />
         </div>
         <p className="eyebrow">Staff workplace</p>
         <h1>
@@ -99,9 +107,9 @@ export default function LoginPage() {
       </section>
 
       <section className="auth-form-panel">
-        <div className="login-shell">
+        <div className="login-shell reveal-up">
           <div className="auth-mobile-logo">
-            <span>SA</span>
+            <BrandLogo tone="dark" />
           </div>
           <p className="auth-kicker">
             {mode === "login" ? "Welcome back" : "Join the workspace"}
