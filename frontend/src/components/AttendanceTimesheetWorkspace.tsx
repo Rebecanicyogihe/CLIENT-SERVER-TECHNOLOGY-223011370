@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
 interface Employee {
   id: number;
@@ -60,9 +60,9 @@ export default function AttendanceTimesheetWorkspace({
   const loadAllData = useCallback(async () => {
     try {
       const [empRes, attRes, tsRes] = await Promise.all([
-        fetch(`${API_BASE}/employees/`),
-        fetch(`${API_BASE}/attendance/`),
-        fetch(`${API_BASE}/timesheets/`),
+        fetch(`${API_BASE}/employees/`, { cache: "no-store" }),
+        fetch(`${API_BASE}/attendance/`, { cache: "no-store" }),
+        fetch(`${API_BASE}/timesheets/`, { cache: "no-store" }),
       ]);
 
       if (empRes.ok) {
