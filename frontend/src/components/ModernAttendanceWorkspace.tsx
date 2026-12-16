@@ -53,11 +53,14 @@ export default function ModernAttendanceWorkspace({ token, email }: { token: str
       ]);
       const failed = responses.find((response) => !response.ok);
       if (failed) {
-        const detail = await failed.json().catch(() => ({ detail: `Request failed with status ${failed.status}.` }));
-        const message = typeof detail?.detail === "string" && detail.detail
-          ? detail.detail
-          : `The Django API returned ${failed.status}.`;
-        throw new Error(message);
+        const detail = await failed.json().catch(() => null);
+        const raw = typeof detail === "string" ? detail : detail?.detail;
+        const message = typeof raw === "string" && raw
+          ? raw
+          : detail
+            ? JSON.stringify(detail)
+            : `The Django API returned ${failed.status}.`;
+        throw new Error(`${message} (status ${failed.status})`);
       }
       const [employeesPayload, punchesPayload, timesheetsPayload] = await Promise.all(responses.map((response) => response.json()));
       const employeeList = readList(employeesPayload) as Employee[];
