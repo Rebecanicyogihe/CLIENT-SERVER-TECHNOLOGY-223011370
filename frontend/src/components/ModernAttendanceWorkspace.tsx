@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
+import BrandLogo from "./BrandLogo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -142,15 +143,8 @@ export default function ModernAttendanceWorkspace({ token, email }: { token: str
   return (
     <main className="app-shell">
       <aside className="sidebar">
-        <div className="brand-mark" aria-label="Staff Attendance">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="brand-logo-mark">
-            <defs><linearGradient id="saGWork" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stopColor="#8A8CF6"/><stop offset="1" stopColor="#5759CA"/></linearGradient></defs>
-            <rect x="4" y="4" width="40" height="40" rx="14" fill="url(#saGWork)"/>
-            <circle cx="23.5" cy="24" r="10" stroke="white" strokeWidth="2.1"/>
-            <path d="M23.5 17.8V24L27.8 27" stroke="white" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="34.5" cy="33.8" r="5.2" fill="#F5F6FF"/>
-            <path d="M32.3 33.8L33.9 35.4L36.9 32.1" stroke="#5C5ECF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+        <div className="sidebar-brand">
+          <BrandLogo showWordmark tone="light" subtitle="Attendance & timesheets" />
         </div>
         <nav className="sidebar-nav" aria-label="Primary">
           <a className="nav-item active" href="#"><span>◫</span>Overview</a>
@@ -199,6 +193,19 @@ export default function ModernAttendanceWorkspace({ token, email }: { token: str
 
             <section className="hero-grid">
               <div className={`clock-card ${activePunch ? "active" : ""}`}>
+                <svg className="clock-illustration" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="164" cy="42" r="86" fill="rgba(255,255,255,0.10)" />
+                  <circle cx="72" cy="142" r="66" fill="rgba(255,255,255,0.07)" />
+                  <rect x="102" y="18" width="92" height="112" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" />
+                  <rect x="118" y="9" width="60" height="18" rx="8" fill="rgba(255,255,255,0.25)" />
+                  <rect x="121" y="54" width="54" height="7" rx="3.5" fill="rgba(255,255,255,0.28)" />
+                  <rect x="121" y="72" width="38" height="7" rx="3.5" fill="rgba(255,255,255,0.20)" />
+                  <circle cx="151" cy="103" r="15" stroke="rgba(255,255,255,0.75)" strokeWidth="2.5" />
+                  <path d="M151 95v8l5 3" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+                  <rect x="22" y="79" width="76" height="58" rx="12" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.18)" />
+                  <path d="M36 96h34M36 108h22" stroke="rgba(255,255,255,0.35)" strokeWidth="4" strokeLinecap="round" />
+                  <circle cx="82" cy="126" r="9" fill="rgba(255,255,255,0.32)" />
+                </svg>
                 <div className="clock-heading"><div><p>Current shift</p><h2>{activePunch ? "You're on the clock" : "Ready to start?"}</h2></div><span className="live-pill"><i />LIVE</span></div>
                 <div className="timer">{elapsed}</div>
                 <div className="clock-meta"><span>{activePunch ? `Started ${new Date(activePunch.clock_in).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "No active shift"}</span><span>{now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}</span></div>
@@ -228,12 +235,12 @@ export default function ModernAttendanceWorkspace({ token, email }: { token: str
 
               <div className="panel" id="punches">
                 <div className="panel-heading"><div><p>Recent activity</p><h2>Attendance</h2></div><span className="count-badge">{punches.length}</span></div>
-                {punches.length === 0 ? <div className="empty-state"><span>◷</span><b>No punches yet</b><p>Your shifts will appear here.</p></div> : <div className="record-list">{punches.slice(0, 5).map((punch) => <Link href={`/attendance/${punch.id}`} className="record-row" key={punch.id}><div className="record-icon">◷</div><div><b>{punch.clock_out ? "Completed shift" : "Active shift"}</b><small>{new Date(punch.clock_in).toLocaleString()}</small></div><span className={punch.is_overtime ? "tag overtime" : "tag"}>{punch.hours_worked ? `${punch.hours_worked}h` : "Live"}</span></Link>)}</div>}
+                {punches.length === 0 ? <div className="empty-state"><svg className="empty-illustration" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="16" width="72" height="66" rx="14" fill="#EFEFFD" stroke="#DDE0F8"/><rect x="26" y="10" width="44" height="14" rx="7" fill="#C9CBF7"/><circle cx="48" cy="52" r="20" fill="#fff" stroke="#8A8CF6" strokeWidth="2.5"/><path d="M48 41v12l8 5" stroke="#6264D2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M24 72h48" stroke="#DADFF0" strokeWidth="3" strokeLinecap="round"/></svg><b>No punches yet</b><p>Your shifts will appear here.</p></div> : <div className="record-list">{punches.slice(0, 5).map((punch) => <Link href={`/attendance/${punch.id}`} className="record-row" key={punch.id}><div className="record-icon">◷</div><div><b>{punch.clock_out ? "Completed shift" : "Active shift"}</b><small>{new Date(punch.clock_in).toLocaleString()}</small></div><span className={punch.is_overtime ? "tag overtime" : "tag"}>{punch.hours_worked ? `${punch.hours_worked}h` : "Live"}</span></Link>)}</div>}
               </div>
 
               <div className="panel" id="timesheets">
                 <div className="panel-heading"><div><p>Your entries</p><h2>Timesheets</h2></div><span className="count-badge">{timesheets.length}</span></div>
-                {timesheets.length === 0 ? <div className="empty-state"><span>▤</span><b>No timesheets yet</b><p>Create your first entry above.</p></div> : <div className="record-list">{timesheets.slice(0, 5).map((sheet) => <div className="record-row" key={sheet.id}><div className="record-icon">▤</div><div><b>{sheet.task_title}</b><small>{sheet.work_date} · {sheet.hours_worked}h</small></div><span className={`status-${sheet.status}`}>{sheet.status}</span></div>)}</div>}
+                {timesheets.length === 0 ? <div className="empty-state"><svg className="empty-illustration" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="18" y="12" width="60" height="72" rx="12" fill="#FFF" stroke="#DDE0F8" strokeWidth="2"/><rect x="28" y="24" width="40" height="6" rx="3" fill="#C9CBF7"/><rect x="28" y="38" width="32" height="6" rx="3" fill="#E2E4F8"/><rect x="28" y="52" width="40" height="6" rx="3" fill="#E2E4F8"/><circle cx="68" cy="68" r="14" fill="#EFEFFD" stroke="#8A8CF6" strokeWidth="2"/><path d="M62 68l4 4 8-9" stroke="#6264D2" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg><b>No timesheets yet</b><p>Create your first entry above.</p></div> : <div className="record-list">{timesheets.slice(0, 5).map((sheet) => <div className="record-row" key={sheet.id}><div className="record-icon">▤</div><div><b>{sheet.task_title}</b><small>{sheet.work_date} · {sheet.hours_worked}h</small></div><span className={`status-${sheet.status}`}>{sheet.status}</span></div>)}</div>}
               </div>
             </section>
 

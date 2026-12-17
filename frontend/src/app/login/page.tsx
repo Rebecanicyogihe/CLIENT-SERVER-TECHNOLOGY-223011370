@@ -91,7 +91,7 @@ export default function LoginPage() {
           <div className="auth-brand-overlay" />
         </div>
         <div className="auth-brand-logo">
-          <BrandLogo tone="light" />
+          <BrandLogo tone="light" showWordmark subtitle="Attendance & timesheets" />
         </div>
         <p className="eyebrow">Staff workplace</p>
         <h1>
@@ -109,7 +109,7 @@ export default function LoginPage() {
       <section className="auth-form-panel">
         <div className="login-shell reveal-up">
           <div className="auth-mobile-logo">
-            <BrandLogo tone="dark" />
+            <BrandLogo tone="dark" showWordmark subtitle="Attendance & timesheets" />
           </div>
           <p className="auth-kicker">
             {mode === "login" ? "Welcome back" : "Join the workspace"}

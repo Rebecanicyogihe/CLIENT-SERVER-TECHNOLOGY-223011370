@@ -1,31 +1,52 @@
 ﻿"use client";
 
+import { useId } from "react";
+
 export default function BrandLogo({
   showWordmark = false,
   tone = "dark",
   className = "",
+  subtitle = "Attendance & timesheets",
 }: {
   showWordmark?: boolean;
   tone?: "dark" | "light";
   className?: string;
+  subtitle?: string;
 }) {
+  const uid = useId().replace(/:/g, "");
+  const gradId = `saLogoGrad-${uid}`;
+  const glowId = `saLogoGlow-${uid}`;
+
   return (
-    <span className={`brand-logo ${tone} ${className}`.trim()} aria-label="Staff Attendance logo">
+    <span className={`brand-logo ${tone} ${className}`.trim()} aria-label="StaffPulse logo">
       <svg className="brand-logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="saLogoGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#8A8CF6" />
-            <stop offset="1" stopColor="#5759CA" />
+          <linearGradient id={gradId} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#8E90F8" />
+            <stop offset="1" stopColor="#5558CA" />
+          </linearGradient>
+          <linearGradient id={glowId} x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop stopColor="rgba(255,255,255,0.28)" />
+            <stop offset="1" stopColor="rgba(255,255,255,0)" />
           </linearGradient>
         </defs>
-        <rect x="4" y="4" width="40" height="40" rx="14" fill="url(#saLogoGrad)" />
-        <circle cx="23.5" cy="24" r="10" stroke="white" strokeWidth="2.1" />
-        <path d="M23.5 17.8V24L27.8 27" stroke="white" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M31 14.5L33.4 12.1" stroke="rgba(255,255,255,0.8)" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="34.5" cy="33.8" r="5.2" fill="#F5F6FF" />
-        <path d="M32.3 33.8L33.9 35.4L36.9 32.1" stroke="#5C5ECF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="4" y="4" width="40" height="40" rx="14" fill={`url(#${gradId})`} />
+        <rect x="5.5" y="5.5" width="37" height="37" rx="12.5" stroke="rgba(255,255,255,0.22)" />
+        <path d="M10 17h28" stroke="rgba(255,255,255,0.22)" strokeWidth="1.4" />
+        <path d="M16 10.5v5M32 10.5v5" stroke="rgba(255,255,255,0.75)" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="23" cy="27" r="8.5" stroke="white" strokeWidth="2" />
+        <circle cx="23" cy="27" r="8.5" fill={`url(#${glowId})`} />
+        <path d="M23 22.4V27l3.4 2.2" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="35.5" cy="34.5" r="5.8" fill="#F5F6FF" />
+        <circle cx="35.5" cy="34.5" r="5.8" stroke="rgba(87,89,202,0.12)" />
+        <path d="M33 34.6l1.8 1.8 3.4-3.9" stroke="#5B5DCF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {showWordmark && <span className="brand-wordmark">Staff Attendance</span>}
+      {showWordmark && (
+        <span className="brand-wordmark-wrap">
+          <span className="brand-wordmark">StaffPulse</span>
+          {subtitle ? <span className="brand-subtitle">{subtitle}</span> : null}
+        </span>
+      )}
     </span>
   );
 }

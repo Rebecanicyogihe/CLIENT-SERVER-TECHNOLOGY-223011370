@@ -11,7 +11,7 @@ export default function LandingPage() {
 
       <nav className="landing-nav reveal-up">
         <Link href="/" className="landing-logo">
-          <BrandLogo showWordmark tone="dark" />
+          <BrandLogo showWordmark tone="dark" subtitle="Attendance & timesheets" />
         </Link>
         <div className="landing-links">
           <a href="#features">Features</a>
@@ -197,7 +197,7 @@ export default function LandingPage() {
       <footer className="landing-footer" id="contact">
         <div>
           <Link href="/" className="landing-logo">
-            <BrandLogo showWordmark tone="dark" />
+            <BrandLogo showWordmark tone="dark" subtitle="Attendance & timesheets" />
           </Link>
           <p>Smart attendance and timesheet management.</p>
         </div>
